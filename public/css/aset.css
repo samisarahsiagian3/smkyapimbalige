@@ -1,0 +1,44 @@
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font-family:'Inter',sans-serif}
+#progres{position:fixed;top:0;left:0;height:3px;width:100%;background:#1d4ed8;transform:scaleX(0);transform-origin:left;z-index:60}
+#hdr{transition:box-shadow .3s}
+#hdr .baris{transition:padding .3s;padding-block:1rem}
+#hdr.mengecil{box-shadow:0 10px 30px -18px rgba(15,23,42,.45)}
+#hdr.mengecil .baris{padding-block:.5rem}
+.tautan{position:relative;padding:.6rem .75rem;font-weight:600;display:inline-flex;align-items:center;gap:.35rem}
+.tautan::after{content:'';position:absolute;left:.75rem;right:.75rem;bottom:.15rem;height:2px;background:#1d4ed8;transform:scaleX(0);transition:transform .25s}
+.tautan:hover,.tautan.aktif{color:#1e40af}.tautan:hover::after,.tautan.aktif::after{transform:scaleX(1)}
+.drop{position:relative}
+.drop-isi{position:absolute;top:100%;left:0;min-width:13rem;background:#fff;border-top:3px solid #1d4ed8;box-shadow:0 20px 40px -20px rgba(15,23,42,.35);padding:.4rem;opacity:0;visibility:hidden;transform:translateY(8px);transition:.22s}
+.drop:hover .drop-isi,.drop:focus-within .drop-isi,.drop.buka .drop-isi{opacity:1;visibility:visible;transform:none}
+.drop-isi a{display:block;padding:.6rem .8rem;border-radius:.4rem;transition:.2s}
+.drop-isi a:hover{background:#eff6ff;color:#1e40af;padding-left:1.1rem}
+.hero{isolation:isolate}
+.hero::after{content:'';position:absolute;inset:-20% 0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;transform:translateY(calc(var(--y,0px)*.3))}
+main a[class*="rounded"],main button,.tombol{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s}
+main a[class*="rounded"]:hover,main button:hover,.tombol:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(23,37,84,.5)}
+main a[class*="rounded"]:active,main button:active,.tombol:active{transform:scale(.97)}
+main article{transition:transform .25s,box-shadow .25s,border-color .25s}
+main article:hover{transform:translateY(-4px);border-color:#93c5fd}
+main a img,main article img{transition:transform .5s}
+main a:hover img,main article:hover img{transform:scale(1.05)}
+main i.fa-solid{transition:transform .25s}
+main a:hover i.fa-solid,main div:hover>div>i.fa-solid{transform:scale(1.18) rotate(-6deg)}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+input:focus,textarea:focus,select:focus{border-color:#1d4ed8!important;box-shadow:0 0 0 4px rgba(29,78,216,.15);outline:0}
+.muncul{opacity:0;transform:translateY(22px)}
+.muncul.tampak{opacity:1;transform:none;transition:opacity .6s,transform .6s}
+img.sk{background:linear-gradient(100deg,#e2e8f0 30%,#f8fafc 50%,#e2e8f0 70%) 0 0/200% 100%;animation:shimmer 1.2s linear infinite;color:transparent}
+@keyframes shimmer{to{background-position:-200% 0}}
+.riak{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:riak .55s ease-out forwards;pointer-events:none}
+@keyframes riak{to{transform:scale(1);opacity:0}}
+#naik{position:fixed;right:1.25rem;bottom:1.25rem;width:3rem;height:3rem;border-radius:999px;background:#1e40af;color:#fff;z-index:50;opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+#naik.tampak{opacity:1;visibility:visible;transform:none}
+#naik:hover{background:#172554}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.muncul{opacity:1;transform:none}.hero::after{transform:none}}
+#kerangka{position:fixed;inset:0;z-index:35;background:#f8fafc;padding:9rem 1rem 0;display:none}
+#kerangka.tampak{display:block}
+#kerangka div{max-width:80rem;margin:0 auto;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+#kerangka i{display:block;height:14rem;border-radius:.75rem;background:linear-gradient(100deg,#e2e8f0 30%,#fff 50%,#e2e8f0 70%) 0 0/200% 100%;animation:shimmer 1.2s linear infinite}
+#kerangka i:first-child{grid-column:1/-1;height:9rem}
+#hdr .baris{padding-block:.75rem}

@@ -1,7 +1,7 @@
 @extends('layouts.guest')
 @section('title', 'Beranda')
 @section('content')
-<section class="bg-brand-900 text-white relative overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32" style="background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px">
+<section class="hero bg-brand-900 text-white relative overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32">
   <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
       <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-gold-400 text-xs font-semibold"><i class="fa-solid fa-certificate mr-1"></i> Selamat Datang di Website Resmi</span>

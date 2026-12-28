@@ -73,12 +73,12 @@ return [
         ['n' => 'deskripsi', 'l' => 'Deskripsi', 't' => 'textarea', 'r' => 'nullable'],
         ['n' => 'foto', 'l' => 'Foto (opsional)', 't' => 'image', 'r' => 'image|max:2048'],
     ]],
-    'alumni' => ['model' => M\Alumni::class, 'label' => 'Alumni', 'icon' => 'fa-user-graduate', 'kf' => 'KF-21', 'columns' => ['nama', 'angkatan', 'pekerjaan', 'disetujui'], 'fields' => [
-        ['n' => 'nama', 'l' => 'Nama', 't' => 'text', 'r' => 'required|max:150'],
-        ['n' => 'angkatan', 'l' => 'Angkatan (tahun lulus)', 't' => 'text', 'r' => 'required|digits:4'],
-        ['n' => 'pekerjaan', 'l' => 'Pekerjaan / Kegiatan Saat Ini', 't' => 'text', 'r' => 'nullable|max:150'],
-        ['n' => 'testimoni', 'l' => 'Testimoni', 't' => 'textarea', 'r' => 'nullable'],
-        ['n' => 'foto', 'l' => 'Foto (opsional)', 't' => 'image', 'r' => 'image|max:2048'],
+    'alumni' => ['model' => M\Alumni::class, 'label' => 'Alumni Masuk di IT Del', 'icon' => 'fa-user-graduate', 'kf' => 'KF-21', 'columns' => ['nama', 'angkatan', 'pekerjaan', 'disetujui'], 'fields' => [
+        ['n' => 'nama', 'l' => 'Nama Alumni', 't' => 'text', 'r' => 'required|max:150'],
+        ['n' => 'angkatan', 'l' => 'Angkatan (Tahun Lulus SMK)', 't' => 'text', 'r' => 'required|digits:4'],
+        ['n' => 'pekerjaan', 'l' => 'Program Studi & Jalur Masuk IT Del', 't' => 'text', 'r' => 'required|max:150'],
+        ['n' => 'testimoni', 'l' => 'Testimoni / Pesan Kesan di IT Del', 't' => 'textarea', 'r' => 'nullable'],
+        ['n' => 'foto', 'l' => 'Foto Alumni (opsional)', 't' => 'image', 'r' => 'image|max:2048'],
         ['n' => 'disetujui', 'l' => 'Izin publikasi dari alumni/sekolah?', 't' => 'select', 'r' => 'required|boolean', 'o' => ['0' => 'Belum (tidak ditampilkan)', '1' => 'Sudah disetujui (ditampilkan)']],
     ]],
     'pesan' => ['model' => M\PesanKontak::class, 'label' => 'Pesan Kontak', 'icon' => 'fa-envelope', 'kf' => 'KF-26', 'readonly' => true, 'columns' => ['nama', 'email', 'subjek', 'isi', 'created_at'], 'fields' => []],

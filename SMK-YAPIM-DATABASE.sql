@@ -1,0 +1,147 @@
+CREATE DATABASE IF NOT EXISTS smks_yapim CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE smks_yapim;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  username VARCHAR(255) UNIQUE,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  email_verified_at TIMESTAMP NULL,
+  password VARCHAR(255) NOT NULL,
+  remember_token VARCHAR(100),
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  id VARCHAR(255) PRIMARY KEY,
+  user_id BIGINT UNSIGNED NULL,
+  ip_address VARCHAR(45),
+  user_agent TEXT,
+  payload LONGTEXT NOT NULL,
+  last_activity INT NOT NULL,
+  INDEX (user_id), INDEX (last_activity)
+);
+
+CREATE TABLE IF NOT EXISTS cache (
+  `key` VARCHAR(255) PRIMARY KEY,
+  value MEDIUMTEXT NOT NULL,
+  expiration BIGINT NOT NULL,
+  INDEX (expiration)
+);
+
+CREATE TABLE IF NOT EXISTS cache_locks (
+  `key` VARCHAR(255) PRIMARY KEY,
+  owner VARCHAR(255) NOT NULL,
+  expiration BIGINT NOT NULL,
+  INDEX (expiration)
+);
+
+CREATE TABLE IF NOT EXISTS profil_sekolah (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nama_sekolah VARCHAR(255) NOT NULL,
+  npsn VARCHAR(20),
+  visi TEXT, misi TEXT, sejarah TEXT, struktur_organisasi TEXT,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS kontak_sekolah (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  alamat VARCHAR(255) NOT NULL,
+  telepon VARCHAR(30), email VARCHAR(255), website VARCHAR(255),
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS statistik_sekolah (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  periode VARCHAR(50) NOT NULL,
+  jumlah_laki_laki INT UNSIGNED NOT NULL DEFAULT 0,
+  jumlah_perempuan INT UNSIGNED NOT NULL DEFAULT 0,
+  jumlah_guru INT UNSIGNED NOT NULL DEFAULT 0,
+  jumlah_rombel INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS formulir_pendaftaran (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  judul VARCHAR(255) NOT NULL,
+  petunjuk TEXT,
+  file VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS fasilitas (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(255) NOT NULL,
+  deskripsi TEXT,
+  foto VARCHAR(255),
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS ekstrakurikuler (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(255) NOT NULL,
+  deskripsi TEXT,
+  jadwal VARCHAR(255), pembina VARCHAR(255),
+  icon VARCHAR(255) NOT NULL DEFAULT 'fa-star',
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS berita (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  judul VARCHAR(255) NOT NULL,
+  tanggal DATE NOT NULL,
+  isi TEXT NOT NULL,
+  gambar VARCHAR(255) NOT NULL,
+  status ENUM('publish','draft') NOT NULL DEFAULT 'publish',
+  ekstrakurikuler_id BIGINT UNSIGNED NULL,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL,
+  FOREIGN KEY (ekstrakurikuler_id) REFERENCES ekstrakurikuler(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS pengumuman (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  judul VARCHAR(255) NOT NULL,
+  tanggal DATE NOT NULL,
+  isi TEXT NOT NULL,
+  file VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS galeri (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  judul VARCHAR(255) NOT NULL,
+  tanggal DATE NULL,
+  foto VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS prestasi (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  judul VARCHAR(255) NOT NULL,
+  kategori VARCHAR(255), tingkat VARCHAR(255),
+  tahun VARCHAR(4) NOT NULL,
+  peraih VARCHAR(255) NOT NULL,
+  keterangan TEXT,
+  foto VARCHAR(255),
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS alumni (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(255) NOT NULL,
+  angkatan VARCHAR(4) NOT NULL,
+  pekerjaan VARCHAR(255),
+  testimoni TEXT,
+  foto VARCHAR(255),
+  disetujui TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
+
+CREATE TABLE IF NOT EXISTS pesan_kontak (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(255) NOT NULL,
+  email VARCHAR(255),
+  subjek VARCHAR(255) NOT NULL,
+  isi TEXT NOT NULL,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+);
