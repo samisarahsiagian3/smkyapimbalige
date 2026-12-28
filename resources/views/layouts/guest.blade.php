@@ -33,15 +33,14 @@
     </div>
     <div class="hidden md:flex items-center gap-2">
       <a href="{{ route('pendaftaran') }}" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-slate-900 font-semibold text-sm"><i class="fa-solid fa-file-arrow-down mr-1"></i> Pendaftaran</a>
-      @auth <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 rounded-xl bg-brand-800 text-white font-semibold text-sm">Panel Admin</a>
-      @else <a href="{{ route('login') }}" class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-semibold text-sm"><i class="fa-solid fa-right-to-bracket mr-1"></i> Login</a> @endauth
+      @guest <a href="{{ route('login') }}" class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-semibold text-sm"><i class="fa-solid fa-right-to-bracket mr-1"></i> Login</a> @endguest
     </div>
     <button onclick="document.getElementById('mm').classList.toggle('hidden')" class="xl:hidden p-2.5 rounded-xl bg-slate-100"><i class="fa-solid fa-bars"></i></button>
   </div>
   <div id="mm" class="hidden xl:hidden border-t px-4 pb-4 space-y-1">
     @foreach($menu as $r => $l)<a href="{{ route($r) }}" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-brand-50">{{ $l }}</a>@endforeach
     <a href="{{ route('pendaftaran') }}" class="block px-3 py-2.5 rounded-lg text-sm font-semibold bg-gold-500">Pendaftaran Siswa Baru</a>
-    <a href="{{ route('login') }}" class="block px-3 py-2.5 rounded-lg text-sm font-semibold bg-brand-800 text-white">Login Admin</a>
+    @guest <a href="{{ route('login') }}" class="block px-3 py-2.5 rounded-lg text-sm font-semibold bg-brand-800 text-white">Login Admin</a> @endguest
   </div>
 </nav>
 
@@ -54,6 +53,11 @@
     <p>&copy; {{ date('Y') }} <strong class="text-white">SMKS YAPIM BALIGE</strong>. Hak cipta dilindungi.</p>
     <p>Tugas Besar  – Pengembangan Situs Web (IT Del)</p>
   </div>
+  @auth
+  <div class="text-center mt-6">
+    <a href="{{ route('admin.dashboard') }}" class="inline-block px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-700 text-white font-semibold">Panel Admin</a>
+  </div>
+  @endauth
 </footer>
 <button id="naik" type="button" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
 <script src="{{ asset('js/efek.js') }}"></script>
