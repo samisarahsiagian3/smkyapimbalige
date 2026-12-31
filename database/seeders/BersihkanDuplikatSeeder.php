@@ -31,6 +31,10 @@ class BersihkanDuplikatSeeder extends Seeder
                     if (isset($data['tanggal'])) {
                         $data['tanggal'] = substr($data['tanggal'], 0, 10);
                     }
+                    if ($tabel === 'ekstrakurikuler') {
+                        $data['jadwal'] = DB::table('jadwal_ekskul')->where('ekstrakurikuler_id', $baris->id)
+                            ->orderBy('id')->get(['hari', 'jam_mulai', 'jam_selesai', 'keterangan'])->all();
+                    }
                     $kunci = json_encode($data);
 
                     if (! isset($simpan[$kunci])) {

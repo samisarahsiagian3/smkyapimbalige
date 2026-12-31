@@ -83,7 +83,7 @@ class SiteController extends Controller
     {
         $items = Pengumuman::latest('tanggal')->get()->map(fn ($m) => [
             'title' => $m->judul, 'meta' => $m->tanggal->translatedFormat('d F Y'), 'text' => $m->isi,
-            'url' => Storage::url($m->file), 'link' => 'Unduh lampiran', 'icon' => 'fa-bullhorn',
+            'url' => $this->img($m->file), 'link' => 'Unduh lampiran', 'icon' => 'fa-bullhorn',
         ]);
         return $this->cards('Pengumuman', 'Informasi resmi dari sekolah.', $items);
     }
@@ -97,7 +97,7 @@ class SiteController extends Controller
     public function alumni()
     {
         $items = Alumni::where('disetujui', 1)->get()->map(fn ($m) => [
-            'title' => $m->nama, 'badge' => "Angkatan $m->angkatan", 'meta' => $m->pekerjaan, 'text' => $m->testimoni, 'image' => $this->img($m->foto), 'icon' => 'fa-user-graduate',
+            'title' => $m->nama, 'badge' => "Angkatan $m->angkatan", 'meta' => trim("$m->pekerjaan • $m->jalur_masuk", ' •'), 'text' => $m->testimoni, 'image' => $this->img($m->foto), 'icon' => 'fa-user-graduate',
         ]);
         return $this->cards('Alumni', 'Informasi alumni yang telah disetujui untuk dipublikasikan.', $items);
     }
@@ -105,7 +105,7 @@ class SiteController extends Controller
     public function pendaftaran()
     {
         $f = FormulirPendaftaran::first();
-        return view('guest.pendaftaran', ['f' => $f, 'url' => $f ? Storage::url($f->file) : null]);
+        return view('guest.pendaftaran', ['f' => $f, 'url' => $this->img($f?->file)]);
     }
 
     public function kontak()
